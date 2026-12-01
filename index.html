@@ -15,6 +15,9 @@
         <div class="center-box">
             <h1 class="game-title">TYPO<span>GAMES</span></h1>
             <p class="subtitle">Ketik kata yang jatuh sebelum menyentuh garis merah!</p>
+            <div class="wallet-display">
+                SALDO: <strong id="wallet-home">1.000</strong> POIN
+            </div>
             <div class="home-actions">
                 <button id="btn-play" class="btn-primary pulse">PLAY</button>
                 <button id="btn-home-records" class="btn-outline">LIHAT SKOR & REKOR</button>
@@ -22,7 +25,47 @@
         </div>
     </section>
 
-    <!-- HALAMAN 2: PILIH TINGKAT KESULITAN -->
+    <!-- HALAMAN 2: PILIH GAME -->
+    <section id="page-games" class="page">
+        <h2>PILIH PERMAINAN</h2>
+
+        <div class="wallet-box">
+            <span>Total Poin:</span>
+            <strong id="wallet-games">1.000</strong>
+        </div>
+
+        <div class="games-list">
+            <button id="btn-open-typing" type="button">
+                <span>Game 1</span>
+                <strong>Typing Game</strong>
+                <small>TERBUKA</small>
+            </button>
+
+            <button type="button" disabled>
+                <span>Game 2</span>
+                <strong>Coming Soon</strong>
+                <small>TERKUNCI 🔒</small>
+            </button>
+
+            <button type="button" disabled>
+                <span>Game 3</span>
+                <strong>Coming Soon</strong>
+                <small>TERKUNCI 🔒</small>
+            </button>
+
+            <button type="button" disabled>
+                <span>Game 4</span>
+                <strong>Coming Soon</strong>
+                <small>TERKUNCI 🔒</small>
+            </button>
+        </div>
+
+        <button id="btn-back-games" type="button">
+            Kembali
+        </button>
+    </section>
+
+    <!-- HALAMAN 3: PILIH TINGKAT KESULITAN -->
     <section id="page-difficulty" class="page">
         <div class="center-box">
             <h2>Pilih Tingkat Kesulitan</h2>
@@ -51,7 +94,7 @@
         </div>
     </section>
 
-    <!-- HALAMAN 3: PILIH KATEGORI -->
+    <!-- HALAMAN 4: PILIH KATEGORI -->
     <section id="page-category" class="page">
         <div class="center-box">
             <h2>Pilih Kategori (<span id="selected-diff-label">EASY</span>)</h2>
@@ -66,7 +109,7 @@
         </div>
     </section>
 
-    <!-- HALAMAN 3B: PILIH TARGET POIN MAKSIMAL -->
+    <!-- HALAMAN 4B: PILIH TARGET POIN MAKSIMAL -->
     <section id="page-target" class="page">
         <div class="center-box">
             <h2>Pilih Target Poin Tamat</h2>
@@ -107,7 +150,7 @@
         </div>
     </section>
 
-    <!-- HALAMAN 4: HALAMAN REKOR & SKOR -->
+    <!-- HALAMAN 5: HALAMAN REKOR & SKOR -->
     <section id="page-records" class="page">
         <div class="center-box records-box">
             <h2>Papan Skor & Rekor</h2>
@@ -140,7 +183,7 @@
         </div>
     </section>
 
-    <!-- HALAMAN 5: ARENA PERMAINAN -->
+    <!-- HALAMAN 6: ARENA PERMAINAN -->
     <section id="page-game" class="page">
         <header class="hud">
             <div class="hud-item">

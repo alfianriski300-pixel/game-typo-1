@@ -1,31 +1,62 @@
+/* =========================================
+   1. WARNA UTAMA
+========================================= */
+
 :root {
-    --bg-dark: #0f172a;
-    --bg-card: #1e293b;
+    --bg-dark: #0b1120;
+    --bg-card: #151f32;
+    --bg-card-light: #1e2b42;
+
     --primary: #38bdf8;
-    --primary-hover: #0284c7;
-    --danger: #ef4444;
+    --primary-hover: #0ea5e9;
+
+    --gold: #fbbf24;
+    --gold-soft: rgba(251, 191, 36, 0.12);
+
+    --danger: #f43f5e;
     --success: #22c55e;
     --warning: #facc15;
-    --text-main: #f8fafc;
+    --purple: #a78bfa;
+
+    --text-main: #f1f5f9;
     --text-muted: #94a3b8;
+
+    --border: rgba(148, 163, 184, 0.15);
+    --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
 }
 
+
+/* =========================================
+   2. RESET & BODY
+========================================= */
+
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
+    box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
-    background-color: var(--bg-dark);
-    color: var(--text-main);
+    width: 100%;
     height: 100vh;
     overflow: hidden;
+    background:
+        radial-gradient(circle at top, #17243b 0%, transparent 45%),
+        var(--bg-dark);
+    color: var(--text-main);
     user-select: none;
 }
 
-/* Sistem Pergantian Halaman */
+button {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   3. SISTEM HALAMAN
+========================================= */
+
 .page {
     display: none;
     width: 100%;
@@ -33,7 +64,8 @@ body {
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 20px;
+    padding: 24px;
+    overflow-y: auto;
 }
 
 .page.active {
@@ -41,36 +73,439 @@ body {
 }
 
 .center-box {
-    text-align: center;
-    max-width: 780px;
     width: 100%;
+    max-width: 780px;
+    text-align: center;
 }
 
 .records-box {
-    max-width: 900px;
+    max-width: 950px;
 }
 
+
+/* =========================================
+   4. JUDUL & TEKS
+========================================= */
+
+h2 {
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+h3 {
+    font-weight: 800;
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================
+   5. HALAMAN HOME
+========================================= */
+
 .game-title {
-    font-size: 4rem;
-    letter-spacing: 4px;
-    margin-bottom: 10px;
+    font-size: 4.2rem;
+    font-weight: 900;
+    letter-spacing: 5px;
+    margin-bottom: 12px;
+    text-shadow: 0 5px 25px rgba(0, 0, 0, 0.3);
 }
 
 .game-title span {
     color: var(--primary);
 }
 
-.subtitle {
-    color: var(--text-muted);
-    margin-bottom: 25px;
-    font-size: 1.05rem;
+#page-home .subtitle {
+    margin-bottom: 30px;
 }
+
+
+/* =========================================
+   6. TAMPILAN SALDO HOME
+========================================= */
+
+.wallet-display {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+
+    width: fit-content;
+    min-width: 210px;
+
+    margin: 0 auto 30px;
+    padding: 15px 25px;
+
+    background: linear-gradient(145deg,
+            rgba(251, 191, 36, 0.13),
+            rgba(251, 191, 36, 0.04));
+
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 14px;
+
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.wallet-display strong {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   7. TOMBOL HOME
+========================================= */
 
 .home-actions {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
+}
+
+.btn-primary {
+    padding: 14px 38px;
+
+    background: var(--primary);
+    color: #082032;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 1.1rem;
+    font-weight: 900;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        box-shadow 0.2s;
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(56, 189, 248, 0.25);
+}
+
+.pulse {
+    animation: pulseButton 2s infinite;
+}
+
+@keyframes pulseButton {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.25);
+    }
+
+    50% {
+        box-shadow: 0 0 0 9px rgba(56, 189, 248, 0);
+    }
+}
+
+
+/* =========================================
+   8. TOMBOL SEKUNDER
+========================================= */
+
+.btn-outline {
+    padding: 11px 22px;
+
+    background: rgba(56, 189, 248, 0.07);
+    color: var(--primary);
+
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    border-radius: 10px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-outline:hover {
+    background: var(--primary);
+    color: #082032;
+}
+
+.btn-secondary {
+    padding: 11px 24px;
+
+    background: rgba(148, 163, 184, 0.06);
+    color: var(--text-muted);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-secondary:hover {
+    color: white;
+    border-color: var(--primary);
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.btn-danger-outline {
+    padding: 10px 20px;
+
+    background: rgba(244, 63, 94, 0.08);
+    color: #fda4af;
+
+    border: 1px solid rgba(244, 63, 94, 0.5);
+    border-radius: 9px;
+
+    font-weight: 700;
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-danger-outline:hover {
+    background: var(--danger);
+    color: white;
+}
+
+
+/* =========================================
+   9. HALAMAN PILIH GAME
+========================================= */
+
+#page-games {
+    justify-content: center;
+    gap: 0;
+}
+
+#page-games h2 {
+    margin-bottom: 8px;
+    text-align: center;
+    letter-spacing: 1px;
+}
+
+
+/* =========================================
+   10. SALDO DI HALAMAN PILIH GAME
+========================================= */
+
+.wallet-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 18px auto 10px;
+    padding: 16px 22px;
+
+    background: linear-gradient(110deg,
+            rgba(251, 191, 36, 0.13),
+            rgba(251, 191, 36, 0.04));
+
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    border-radius: 14px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.wallet-box span {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.wallet-box strong {
+    color: var(--gold);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+
+/* =========================================
+   11. DAFTAR GAME
+========================================= */
+
+.games-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 15px;
+
+    width: 100%;
+    max-width: 600px;
+
+    margin: 15px auto 22px;
+}
+
+.games-list button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    min-height: 145px;
+    padding: 22px;
+
+    background: linear-gradient(145deg,
+            var(--bg-card-light),
+            var(--bg-card));
+
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 15px;
+
+    text-align: left;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s,
+        background 0.2s;
+}
+
+.games-list button span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.games-list button strong {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.games-list button small {
+    margin-top: auto;
+    padding: 5px 10px;
+
+    background: rgba(34, 197, 94, 0.12);
+    color: #4ade80;
+
+    border-radius: 6px;
+
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.games-list button:not(:disabled):hover {
+    transform: translateY(-4px);
+    border-color: var(--success);
+    background: #1c3040;
+}
+
+.games-list button:disabled {
+    opacity: 0.48;
+    cursor: not-allowed;
+    background: #131c2c;
+}
+
+.games-list button:disabled small {
+    background: rgba(148, 163, 184, 0.1);
+    color: var(--text-muted);
+}
+
+#btn-back-games {
+    margin-top: 2px;
+}
+
+
+/* =========================================
+   12. KARTU PILIHAN
+========================================= */
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+    gap: 15px;
+    margin-top: 24px;
+}
+
+.card-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 115px;
+    padding: 20px 15px;
+
+    background: linear-gradient(145deg,
+            var(--bg-card-light),
+            var(--bg-card));
+
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    font-size: 1.05rem;
+    font-weight: 800;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.card-btn:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary);
+    box-shadow: 0 10px 25px rgba(56, 189, 248, 0.12);
+}
+
+.card-btn h3 {
+    font-size: 1.25rem;
+    margin-bottom: 5px;
+}
+
+.card-btn p {
+    color: var(--primary);
+    font-size: 0.9rem;
+    margin: 8px 0 4px;
+}
+
+.card-btn span {
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 500;
+}
+
+.card-btn.recommended {
+    border-color: var(--success);
+    background: rgba(34, 197, 94, 0.08);
+    box-shadow: 0 0 18px rgba(34, 197, 94, 0.1);
+}
+
+.card-btn.special {
+    border-color: var(--purple);
+}
+
+.card-btn.special:hover {
+    box-shadow: 0 10px 25px rgba(167, 139, 250, 0.15);
 }
 
 .sub-actions {
@@ -79,141 +514,38 @@ body {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 22px;
+    margin-top: 24px;
 }
 
-/* Tombol & Kartu */
-.btn-primary {
-    background: var(--primary);
-    color: #0f172a;
-    border: none;
-    padding: 14px 36px;
-    font-size: 1.2rem;
-    font-weight: bold;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: transform 0.2s, background 0.2s;
+#btn-back-diff,
+#btn-back-category {
+    margin-top: 24px;
 }
 
-.btn-primary:hover {
-    background: var(--primary-hover);
-    color: white;
-    transform: scale(1.04);
-}
-
-.btn-outline {
-    background: rgba(56, 189, 248, 0.1);
-    border: 2px solid var(--primary);
+.target-grid .card-btn h3 {
     color: var(--primary);
-    padding: 10px 22px;
-    border-radius: 10px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: all 0.2s;
+    font-size: 1.5rem;
 }
 
-.btn-outline:hover {
-    background: var(--primary);
-    color: #0f172a;
+.target-grid .card-btn.special h3 {
+    color: var(--purple);
 }
 
-.btn-danger-outline {
-    background: rgba(239, 68, 68, 0.12);
-    border: 1px solid var(--danger);
-    color: #fca5a5;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
 
-.btn-danger-outline:hover {
-    background: var(--danger);
-    color: white;
-}
+/* =========================================
+   13. TABEL REKOR
+========================================= */
 
-.btn-secondary {
-    background: transparent;
-    border: 1px solid var(--text-muted);
-    color: var(--text-muted);
-    padding: 10px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-.btn-secondary:hover {
-    color: white;
-    border-color: white;
-}
-
-.btn-secondary-modal {
-    background: #334155;
-    border: none;
-    color: var(--text-main);
-    padding: 12px 24px;
-    font-size: 1rem;
-    font-weight: bold;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.btn-secondary-modal:hover {
-    background: #475569;
-}
-
-.card-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-    gap: 14px;
-    margin-top: 20px;
-}
-
-.card-btn {
-    background: var(--bg-card);
-    border: 2px solid #334155;
-    color: var(--text-main);
-    padding: 18px 14px;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.2s;
-    font-size: 1.05rem;
-    font-weight: bold;
-}
-
-.card-btn p {
-    font-size: 0.9rem;
-    color: var(--primary);
-    margin: 8px 0 4px;
-}
-
-.card-btn span {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    font-weight: normal;
-}
-
-.card-btn:hover {
-    border-color: var(--primary);
-    transform: translateY(-4px);
-    box-shadow: 0 8px 20px rgba(56, 189, 248, 0.2);
-}
-
-.card-btn.recommended {
-    border-color: var(--success);
-    box-shadow: 0 0 12px rgba(34, 197, 94, 0.2);
-}
-
-.card-btn.special {
-    border-color: #a855f7;
-}
-
-/* Tabel Rekor */
 .records-table-wrapper {
     width: 100%;
-    max-height: 360px;
-    overflow-y: auto;
+    max-height: 380px;
+
+    overflow: auto;
+
     background: var(--bg-card);
-    border: 1px solid #334155;
-    border-radius: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
 .records-table {
@@ -224,97 +556,151 @@ body {
 
 .records-table th,
 .records-table td {
-    padding: 11px 10px;
-    border-bottom: 1px solid #334155;
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--border);
     text-align: center;
+    white-space: nowrap;
 }
 
 .records-table th {
-    background: #0f172a;
-    color: var(--primary);
     position: sticky;
     top: 0;
+    z-index: 2;
+
+    background: #111c30;
+    color: var(--primary);
+
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.records-table td {
+    color: #cbd5e1;
+}
+
+.records-table tbody tr:hover {
+    background: rgba(56, 189, 248, 0.04);
+}
+
+.records-table td strong {
+    color: var(--success);
 }
 
 .empty-records {
-    padding: 24px;
-    color: var(--text-muted);
+    padding: 25px !important;
+    color: var(--text-muted) !important;
 }
+
+#best-score-banner {
+    display: inline-block;
+    padding: 10px 16px;
+
+    background: rgba(251, 191, 36, 0.08);
+    color: var(--gold);
+
+    border: 1px solid rgba(251, 191, 36, 0.25);
+    border-radius: 10px;
+}
+
+
+/* =========================================
+   14. GRADE
+========================================= */
 
 .grade-pill {
     display: inline-block;
-    padding: 3px 9px;
-    border-radius: 6px;
-    font-weight: 800;
-    font-size: 0.8rem;
+    padding: 4px 10px;
+
+    border-radius: 7px;
+
+    font-size: 0.78rem;
+    font-weight: 900;
 }
 
 .grade-aplus {
-    background: rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.15);
     color: #4ade80;
-    border: 1px solid #22c55e;
+    border: 1px solid var(--success);
 }
 
 .grade-a {
-    background: rgba(56, 189, 248, 0.2);
+    background: rgba(56, 189, 248, 0.15);
     color: #7dd3fc;
-    border: 1px solid #38bdf8;
+    border: 1px solid var(--primary);
 }
 
 .grade-b {
-    background: rgba(250, 204, 21, 0.2);
+    background: rgba(250, 204, 21, 0.15);
     color: #fde047;
-    border: 1px solid #facc15;
+    border: 1px solid var(--warning);
 }
 
 .grade-dc {
-    background: rgba(251, 146, 60, 0.2);
+    background: rgba(251, 146, 60, 0.15);
     color: #fdba74;
     border: 1px solid #fb923c;
 }
 
 .grade-lose {
-    background: rgba(239, 68, 68, 0.2);
-    color: #fca5a5;
-    border: 1px solid #ef4444;
+    background: rgba(244, 63, 94, 0.15);
+    color: #fda4af;
+    border: 1px solid var(--danger);
 }
 
 .grade-unlim {
-    background: rgba(168, 85, 247, 0.2);
-    color: #d8b4fe;
-    border: 1px solid #a855f7;
+    background: rgba(167, 139, 250, 0.15);
+    color: #c4b5fd;
+    border: 1px solid var(--purple);
 }
 
-/* Arena Game */
+
+/* =========================================
+   15. ARENA PERMAINAN
+========================================= */
+
 #page-game {
     padding: 0;
     justify-content: space-between;
+    overflow: hidden;
 }
 
 .hud {
-    width: 100%;
-    background: var(--bg-card);
-    padding: 12px 24px;
     display: flex;
     justify-content: space-around;
     align-items: center;
-    border-bottom: 2px solid #334155;
+
+    width: 100%;
+    padding: 13px 24px;
+
+    background: rgba(21, 31, 50, 0.98);
+    border-bottom: 1px solid var(--border);
+
     z-index: 10;
 }
 
 .hud-item {
+    min-width: 65px;
     text-align: center;
 }
 
 .hud-item span {
-    font-size: 0.75rem;
+    display: block;
+    margin-bottom: 5px;
+
     color: var(--text-muted);
+    font-size: 0.7rem;
+    font-weight: 800;
     letter-spacing: 1px;
 }
 
 .hud-item div {
     font-size: 1.3rem;
-    font-weight: bold;
+    font-weight: 900;
+}
+
+.lives {
+    letter-spacing: 2px;
 }
 
 .score {
@@ -326,51 +712,83 @@ body {
 }
 
 .combo {
-    color: var(--warning);
+    color: var(--gold);
 }
+
+
+/* =========================================
+   16. AREA KATA JATUH
+========================================= */
 
 #game-arena {
     position: relative;
+
     width: 100%;
     flex: 1;
+
     overflow: hidden;
-    background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+
+    background:
+        radial-gradient(circle at 50% 35%,
+            rgba(56, 189, 248, 0.07),
+            transparent 50%),
+        linear-gradient(180deg, #101b2e, #0b1120);
 }
 
-/* Garis Batas Bawah */
+
+/* =========================================
+   17. GARIS BATAS
+========================================= */
+
 #danger-line {
     position: absolute;
     bottom: 0;
     left: 0;
+
     width: 100%;
     height: 6px;
+
     background: var(--danger);
-    box-shadow: 0 -4px 15px var(--danger);
+    box-shadow: 0 -4px 18px rgba(244, 63, 94, 0.55);
 }
 
 #danger-line span {
     position: absolute;
     right: 15px;
-    bottom: 10px;
-    font-size: 0.75rem;
-    color: var(--danger);
-    font-weight: bold;
+    bottom: 11px;
+
+    color: #fb7185;
+
+    font-size: 0.7rem;
+    font-weight: 900;
     letter-spacing: 1px;
 }
 
-/* Kata yang Jatuh */
+
+/* =========================================
+   18. KATA JATUH
+========================================= */
+
 .falling-word {
     position: absolute;
     top: -40px;
-    background: rgba(30, 41, 59, 0.9);
-    border: 2px solid var(--primary);
-    padding: 8px 16px;
-    border-radius: 8px;
-    font-size: 1.25rem;
-    font-weight: bold;
-    letter-spacing: 1px;
+
+    padding: 9px 16px;
+
+    background: rgba(30, 41, 59, 0.96);
+    color: var(--text-main);
+
+    border: 1px solid var(--primary);
+    border-radius: 9px;
+
+    font-size: 1.2rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+
     white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.35);
+
     transition: border-color 0.1s;
 }
 
@@ -382,26 +800,47 @@ body {
     color: var(--text-main);
 }
 
-/* Efek Typo: Kedip Merah Tanpa Berhenti Turun */
+
+/* =========================================
+   19. EFEK TYPO
+========================================= */
+
 .falling-word.typo-flash {
-    background-color: rgba(239, 68, 68, 0.85) !important;
-    border-color: #ffffff !important;
+    background-color: rgba(244, 63, 94, 0.9) !important;
+    border-color: white !important;
     animation: shakeHorizontal 0.2s ease-in-out;
 }
 
 @keyframes shakeHorizontal {
-    0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-6px);
+    }
+
+    75% {
+        transform: translateX(6px);
+    }
 }
 
-/* Efek Pecah */
+
+/* =========================================
+   20. EFEK PARTIKEL
+========================================= */
+
 .particle {
     position: absolute;
+
     width: 8px;
     height: 8px;
+
     border-radius: 50%;
     pointer-events: none;
+
     animation: explodeParticle 0.55s ease-out forwards;
 }
 
@@ -410,22 +849,34 @@ body {
         transform: translate(0, 0) scale(1);
         opacity: 1;
     }
+
     100% {
         transform: translate(var(--dx), var(--dy)) scale(0);
         opacity: 0;
     }
 }
 
-/* Pop-up Combo Heboh */
+
+/* =========================================
+   21. POPUP COMBO
+========================================= */
+
 .combo-popup {
     position: absolute;
     top: 25%;
     left: 50%;
+
     transform: translate(-50%, -50%) scale(0);
+
+    color: var(--gold);
+
     font-size: 2.5rem;
-    font-weight: 900;
-    color: var(--warning);
-    text-shadow: 0 0 20px rgba(250, 204, 21, 0.8), 2px 2px 0 #b45309;
+    font-weight: 1000;
+
+    text-shadow:
+        0 0 20px rgba(250, 204, 21, 0.7),
+        2px 2px 0 #92400e;
+
     pointer-events: none;
     z-index: 20;
     opacity: 0;
@@ -436,28 +887,59 @@ body {
 }
 
 @keyframes comboBoom {
-    0% { transform: translate(-50%, -50%) scale(0.3) rotate(-8deg); opacity: 0; }
-    30% { transform: translate(-50%, -50%) scale(1.25) rotate(4deg); opacity: 1; }
-    70% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
-    100% { transform: translate(-50%, -80%) scale(0.8); opacity: 0; }
+    0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(-8deg);
+        opacity: 0;
+    }
+
+    30% {
+        transform: translate(-50%, -50%) scale(1.25) rotate(4deg);
+        opacity: 1;
+    }
+
+    70% {
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, -80%) scale(0.8);
+        opacity: 0;
+    }
 }
 
-/* Banner Bonus */
+
+/* =========================================
+   22. BANNER BONUS
+========================================= */
+
 .bonus-banner {
     position: absolute;
     top: 12%;
     left: 50%;
+
     transform: translateX(-50%);
+
+    width: max-content;
+    max-width: 90%;
+
+    padding: 11px 24px;
+
     background: linear-gradient(90deg, #22c55e, #38bdf8);
-    color: #0f172a;
-    font-weight: 900;
-    padding: 10px 24px;
+    color: #082032;
+
     border-radius: 30px;
-    font-size: 1.05rem;
-    box-shadow: 0 0 25px rgba(34, 197, 94, 0.7);
+
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-align: center;
+
+    box-shadow: 0 0 25px rgba(34, 197, 94, 0.35);
+
     opacity: 0;
     pointer-events: none;
     z-index: 25;
+
     transition: opacity 0.3s;
 }
 
@@ -465,43 +947,78 @@ body {
     opacity: 1;
 }
 
-/* Input Area */
+
+/* =========================================
+   23. AREA INPUT
+========================================= */
+
 .input-area {
-    width: 100%;
-    background: var(--bg-card);
-    padding: 15px 20px;
     display: flex;
     justify-content: center;
-    border-top: 2px solid #334155;
+    align-items: center;
+
+    width: 100%;
+    padding: 15px 20px;
+
+    background: var(--bg-card);
+
+    border-top: 1px solid var(--border);
 }
 
 #typing-input {
     width: 100%;
-    max-width: 500px;
+    max-width: 550px;
+
     padding: 14px 20px;
-    font-size: 1.3rem;
-    border-radius: 10px;
-    border: 2px solid var(--primary);
-    background: var(--bg-dark);
+
+    background: #0b1120;
     color: white;
+
+    border: 2px solid rgba(56, 189, 248, 0.65);
+    border-radius: 12px;
+
+    font-size: 1.2rem;
     text-align: center;
+
     outline: none;
-    transition: border-color 0.15s, box-shadow 0.15s;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+#typing-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.1);
 }
 
 #typing-input.input-error {
     border-color: var(--danger);
-    box-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+    box-shadow: 0 0 15px rgba(244, 63, 94, 0.5);
 }
 
-/* Modal Game Over & Win */
+#typing-input::placeholder {
+    color: #64748b;
+}
+
+
+/* =========================================
+   24. MODAL
+========================================= */
+
 .modal {
     position: fixed;
     inset: 0;
-    background: rgba(15, 23, 42, 0.9);
+
     display: flex;
     justify-content: center;
     align-items: center;
+
+    padding: 18px;
+
+    background: rgba(3, 7, 18, 0.82);
+    backdrop-filter: blur(8px);
+
     z-index: 50;
 }
 
@@ -510,51 +1027,87 @@ body {
 }
 
 .modal-content {
-    background: var(--bg-card);
-    padding: 28px 34px;
-    border-radius: 16px;
-    text-align: center;
-    max-width: 440px;
     width: 92%;
+    max-width: 460px;
+
+    max-height: 90vh;
+    overflow-y: auto;
+
+    padding: 28px 30px;
+
+    background: #172338;
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    text-align: center;
+    box-shadow: var(--shadow);
+}
+
+.modal-content h2 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+}
+
+.modal-content>p {
+    color: var(--text-muted);
+    line-height: 1.5;
 }
 
 .lose-modal {
-    border: 2px solid var(--danger);
+    border: 1px solid rgba(244, 63, 94, 0.65);
 }
 
 .lose-modal h2 {
     color: var(--danger);
-    font-size: 2.2rem;
-    margin-bottom: 6px;
 }
 
 .win-modal {
-    border: 2px solid var(--success);
+    border: 1px solid rgba(34, 197, 94, 0.65);
 }
 
 .win-modal h2 {
     color: var(--success);
-    font-size: 2.2rem;
-    margin-bottom: 6px;
 }
 
+
+/* =========================================
+   25. STATISTIK AKHIR
+========================================= */
+
 .final-stats {
-    margin: 16px 0 20px;
-    font-size: 1rem;
-    line-height: 1.75;
+    margin: 20px 0;
+
+    padding: 16px 18px;
+
+    background: rgba(11, 17, 32, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 0.95rem;
+    line-height: 1.8;
+
     text-align: left;
-    background: rgba(15, 23, 42, 0.55);
-    padding: 14px 18px;
-    border-radius: 10px;
 }
 
 .final-stats p {
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    padding: 4px 0;
+
+    color: var(--text-muted);
+}
+
+.final-stats strong {
+    color: var(--text-main);
+    text-align: right;
 }
 
 .grade-a-plus {
-    color: #4ade80;
+    color: var(--success) !important;
 }
 
 .modal-actions {
@@ -563,43 +1116,251 @@ body {
     gap: 10px;
 }
 
-/* Responsive HP */
+.btn-secondary-modal {
+    padding: 12px 24px;
+
+    background: #29384f;
+    color: var(--text-main);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 1rem;
+    font-weight: 800;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-secondary-modal:hover {
+    background: #3b4d68;
+}
+
+
+/* =========================================
+   26. TABLET
+========================================= */
+
+@media screen and (max-width: 900px) {
+    .page {
+        padding: 20px;
+    }
+
+    .center-box {
+        max-width: 700px;
+    }
+
+    .game-title {
+        font-size: 3.5rem;
+    }
+
+    .records-box {
+        max-width: 100%;
+    }
+}
+
+
+/* =========================================
+   27. HP
+========================================= */
+
 @media screen and (max-width: 600px) {
     body {
         height: 100dvh;
     }
 
+    .page {
+        padding: 16px;
+    }
+
+    h2 {
+        font-size: 1.55rem;
+    }
+
     .game-title {
-        font-size: 2.5rem;
+        font-size: 2.6rem;
         letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 0.88rem;
+    }
+
+    .wallet-display {
+        min-width: 190px;
+        padding: 13px 20px;
+        margin-bottom: 25px;
+    }
+
+    .wallet-display strong {
+        font-size: 1.3rem;
+    }
+
+    .wallet-box {
+        padding: 14px 17px;
+        margin-top: 15px;
+    }
+
+    .wallet-box strong {
+        font-size: 1.3rem;
+    }
+
+    .games-list {
+        gap: 10px;
+        margin: 14px auto 18px;
+    }
+
+    .games-list button {
+        min-height: 125px;
+        padding: 16px;
+    }
+
+    .games-list button strong {
+        font-size: 1rem;
     }
 
     .card-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
+        margin-top: 18px;
+    }
+
+    .card-btn {
+        min-height: 100px;
+        padding: 15px 10px;
+        font-size: 0.9rem;
+    }
+
+    .card-btn h3 {
+        font-size: 1.05rem;
+    }
+
+    .card-btn p {
+        font-size: 0.8rem;
+    }
+
+    .card-btn span {
+        font-size: 0.7rem;
+        text-align: center;
+    }
+
+    .sub-actions {
+        gap: 9px;
+        margin-top: 18px;
+    }
+
+    .sub-actions button {
+        font-size: 0.8rem;
     }
 
     .hud {
-        padding: 10px 8px;
+        padding: 10px 7px;
         gap: 4px;
     }
 
+    .hud-item {
+        min-width: 0;
+        flex: 1;
+    }
+
     .hud-item span {
-        font-size: 0.6rem;
+        font-size: 0.58rem;
+        letter-spacing: 0.5px;
     }
 
     .hud-item div {
         font-size: 0.95rem;
     }
 
+    .lives {
+        font-size: 0.85rem !important;
+        letter-spacing: 0;
+    }
+
     .falling-word {
         padding: 6px 10px;
         font-size: 0.95rem;
+        border-radius: 7px;
+    }
+
+    .input-area {
+        padding: 10px;
+    }
+
+    #typing-input {
+        padding: 12px 10px;
+        font-size: 1rem;
+    }
+
+    .combo-popup {
+        font-size: 2rem;
+    }
+
+    .bonus-banner {
+        font-size: 0.75rem;
+        padding: 9px 14px;
     }
 
     .records-table th,
     .records-table td {
-        padding: 8px 5px;
-        font-size: 0.72rem;
+        padding: 9px 7px;
+        font-size: 0.7rem;
+    }
+
+    .records-box {
+        width: 100%;
+    }
+
+    .modal-content {
+        padding: 22px 18px;
+    }
+
+    .modal-content h2 {
+        font-size: 1.7rem;
+    }
+
+    .final-stats {
+        padding: 12px;
+        font-size: 0.82rem;
+    }
+}
+
+
+/* =========================================
+   28. HP KECIL
+========================================= */
+
+@media screen and (max-width: 380px) {
+    .game-title {
+        font-size: 2.2rem;
+    }
+
+    .games-list {
+        grid-template-columns: 1fr;
+        max-width: 300px;
+    }
+
+    .games-list button {
+        min-height: 105px;
+    }
+
+    .card-grid {
+        gap: 8px;
+    }
+
+    .card-btn {
+        padding: 12px 7px;
+    }
+
+    .wallet-box {
+        gap: 10px;
+    }
+
+    .wallet-box span {
+        font-size: 0.8rem;
+    }
+
+    .wallet-box strong {
+        font-size: 1.15rem;
     }
 }
