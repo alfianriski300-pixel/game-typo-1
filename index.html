@@ -35,35 +35,64 @@
         </div>
 
         <div class="games-list">
-            <button id="btn-open-typing" type="button">
+
+            <!-- GAME 1: GRATIS -->
+            <button id="btn-open-typing" type="button" class="game-unlocked">
                 <span>Game 1</span>
                 <strong>Typing Game</strong>
                 <small>TERBUKA</small>
             </button>
 
-            <button type="button" disabled>
+            <!-- GAME 2 -->
+            <button id="btn-game-2" type="button" class="game-locked" data-game-id="2" data-unlock-cost="2000">
                 <span>Game 2</span>
-                <strong>Coming Soon</strong>
-                <small>TERKUNCI 🔒</small>
+                <strong>Stickman Rush</strong>
+                <small>TERKUNCI 🔒 • 2.000 POIN</small>
             </button>
 
-            <button type="button" disabled>
+            <!-- GAME 3 -->
+            <button id="btn-game-3" type="button" class="game-locked" data-game-id="3" data-unlock-cost="2500">
                 <span>Game 3</span>
                 <strong>Coming Soon</strong>
-                <small>TERKUNCI 🔒</small>
+                <small>TERKUNCI 🔒 • 2.500 POIN</small>
             </button>
 
-            <button type="button" disabled>
+            <!-- GAME 4 -->
+            <button id="btn-game-4" type="button" class="game-locked" data-game-id="4" data-unlock-cost="3000">
                 <span>Game 4</span>
                 <strong>Coming Soon</strong>
-                <small>TERKUNCI 🔒</small>
+                <small>TERKUNCI 🔒 • 3.000 POIN</small>
             </button>
+
         </div>
 
-        <button id="btn-back-games" type="button">
+        <button class="btn-secondary" id="btn-back-home" type="button">
             Kembali
         </button>
     </section>
+
+    <!-- POPUP KONFIRMASI UNLOCK GAME -->
+    <div id="unlock-modal" class="modal hidden">
+        <div class="modal-content unlock-modal-content">
+
+            <h2>BUKA GAME?</h2>
+
+            <p id="unlock-description">
+                Apakah kamu yakin ingin membuka game ini?
+            </p>
+
+            <div class="modal-actions">
+                <button id="btn-confirm-unlock" class="btn-primary">
+                    Buka
+                </button>
+
+                <button id="btn-cancel-unlock" class="btn-secondary-modal">
+                    Tidak
+                </button>
+            </div>
+
+        </div>
+    </div>
 
     <!-- HALAMAN 3: PILIH TINGKAT KESULITAN -->
     <section id="page-difficulty" class="page">
@@ -89,7 +118,7 @@
 
             <div class="sub-actions">
                 <button id="btn-diff-records" class="btn-outline">Lihat Skor & Rekor</button>
-                <button id="btn-back-home" class="btn-secondary">Kembali</button>
+                <button id="btn-back-games" class="btn-secondary">Kembali</button>
             </div>
         </div>
     </section>
@@ -261,6 +290,146 @@
             <div class="modal-actions">
                 <button id="btn-retry-win" class="btn-primary">Ulangi Game</button>
                 <button id="btn-lobby-win" class="btn-secondary-modal">Kembali ke Lobby</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         GAME 2: STICKMAN SWORD RUSH (TERISOLASI)
+    ========================================================== -->
+
+    <!-- HALAMAN PILIH DURASI / MODE GAME 2 -->
+    <section id="page-game2-duration" class="page">
+        <div class="center-box game2-select-box">
+            <span class="game2-badge">GAME 2 • STICKMAN SWORD RUSH</span>
+            <h2>Pilih Durasi Permainan</h2>
+            <p class="subtitle">
+                Saldo Saat Ini: <strong id="game2-wallet-label" class="game2-gold-text">1.000</strong> Poin •
+                Tebas musuh &amp; ketik angka jebakan secara otomatis!
+            </p>
+
+            <div class="card-grid game2-duration-grid">
+                <button class="card-btn game2-dur-btn recommended" data-g2-duration="20" data-g2-fee="0">
+                    <h3>20 DETIK</h3>
+                    <p>Mode Kilat</p>
+                    <span>Biaya Masuk: GRATIS</span>
+                </button>
+                <button class="card-btn game2-dur-btn" data-g2-duration="40" data-g2-fee="150">
+                    <h3>40 DETIK</h3>
+                    <p>Mode Singkat</p>
+                    <span>Biaya Masuk: 150 Poin</span>
+                </button>
+                <button class="card-btn game2-dur-btn" data-g2-duration="60" data-g2-fee="150">
+                    <h3>60 DETIK</h3>
+                    <p>1 Menit Standar</p>
+                    <span>Biaya Masuk: 150 Poin</span>
+                </button>
+                <button class="card-btn game2-dur-btn" data-g2-duration="80" data-g2-fee="250">
+                    <h3>80 DETIK</h3>
+                    <p>Mode Menengah</p>
+                    <span>Biaya Masuk: 250 Poin</span>
+                </button>
+                <button class="card-btn game2-dur-btn" data-g2-duration="100" data-g2-fee="250">
+                    <h3>100 DETIK</h3>
+                    <p>Mode Ketahanan</p>
+                    <span>Biaya Masuk: 250 Poin</span>
+                </button>
+                <button class="card-btn game2-dur-btn" data-g2-duration="120" data-g2-fee="250">
+                    <h3>120 DETIK</h3>
+                    <p>2 Menit Intens</p>
+                    <span>Biaya Masuk: 250 Poin</span>
+                </button>
+                <button class="card-btn game2-dur-btn special" data-g2-duration="unlimited" data-g2-fee="300">
+                    <h3>UNLIMITED</h3>
+                    <p>Main Sampai Nyawa Habis</p>
+                    <span>Biaya Masuk: 300 Poin</span>
+                </button>
+            </div>
+
+            <div class="sub-actions">
+                <button id="btn-game2-records" class="btn-outline" type="button">Lihat Skor &amp; Rekor</button>
+                <button id="btn-game2-back-games" class="btn-secondary" type="button">Kembali</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- HALAMAN ARENA GAME 2 -->
+    <section id="page-game2" class="page">
+        <header class="hud game2-hud">
+            <div class="hud-item">
+                <span>NYAWA</span>
+                <div id="game2-lives-display" class="lives">❤️❤️❤️🖤🖤</div>
+            </div>
+            <div class="hud-item game2-hp-hud">
+                <span>DARAH (<b id="game2-hp-text">100</b>)</span>
+                <div class="game2-hp-bar-outer">
+                    <div id="game2-hp-bar-fill" class="game2-hp-bar-inner" style="width: 100%;"></div>
+                </div>
+            </div>
+            <div class="hud-item">
+                <span>SKOR</span>
+                <div id="game2-score-display" class="score">0</div>
+            </div>
+            <div class="hud-item">
+                <span>WAKTU</span>
+                <div id="game2-time-display" class="target-hud">20d</div>
+            </div>
+            <div class="hud-item">
+                <span>COMBO</span>
+                <div id="game2-combo-display" class="combo">0x</div>
+            </div>
+            <button id="btn-game2-quit" class="game2-quit-btn" type="button" title="Keluar ke Menu">✕</button>
+        </header>
+
+        <!-- Arena Canvas Medan Bertingkat & Stickman -->
+        <main id="game2-arena">
+            <canvas id="game2-canvas"></canvas>
+
+            <!-- Info Senjata & Medan Aktif -->
+            <div class="game2-status-strip">
+                <span id="game2-weapon-badge">⚔️ 1 Pedang • Tebasan Hitam</span>
+                <span id="game2-terrain-badge">Medan: Datar</span>
+            </div>
+
+            <!-- Banner Gerombolan Kelipatan 200 Poin -->
+            <div id="game2-horde-panel" class="game2-horde-panel hidden">
+                <div class="game2-horde-title">⚠️ GEROMBOLAN MUSUH MENYERBU! HABISI DENGAN SERANGAN BRUTAL!</div>
+                <div id="game2-horde-word" class="game2-horde-word"></div>
+            </div>
+
+            <!-- Popup Combo & Bonus Game 2 -->
+            <div id="game2-combo-popup" class="combo-popup"></div>
+            <div id="game2-bonus-banner" class="bonus-banner">COMBO! MUSUH HANCUR &amp; +1 NYAWA!</div>
+        </main>
+
+        <!-- Area Input Ketik Game 2 -->
+        <footer class="input-area game2-input-area">
+            <div id="game2-target-preview" class="game2-target-preview">
+                Menunggu target musuh atau jebakan...
+            </div>
+            <input type="text" id="game2-typing-input" placeholder="Ketik huruf musuh atau angka jebakan..."
+                autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+        </footer>
+    </section>
+
+    <!-- POPUP HASIL AKHIR GAME 2 -->
+    <div id="game2-result-modal" class="modal hidden">
+        <div id="game2-result-card" class="modal-content win-modal">
+            <h2 id="game2-result-title">SELESAI!</h2>
+            <p id="game2-result-subtitle">Hasil permainan Game 2</p>
+            <div class="final-stats">
+                <p>Mode Waktu: <strong id="game2-res-mode">20 Detik</strong></p>
+                <p>Skor Akhir: <strong id="game2-res-score">0</strong></p>
+                <p>Status / Grade: <strong id="game2-res-grade" class="grade-pill grade-a">A</strong></p>
+                <p>Max Combo: <strong id="game2-res-maxcombo">0x</strong></p>
+                <p>Dapat Combo: <strong id="game2-res-combo-earned">0</strong> kali</p>
+                <p>Jumlah Typo: <strong id="game2-res-typo">0</strong> kali</p>
+                <p>Pecah Nyawa: <strong id="game2-res-lifelost">0</strong> kali</p>
+                <p>Waktu Bermain: <strong id="game2-res-duration">0d</strong></p>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-game2-retry" class="btn-primary" type="button">Main Lagi</button>
+                <button id="btn-game2-lobby" class="btn-secondary-modal" type="button">Kembali ke Lobby</button>
             </div>
         </div>
     </div>
