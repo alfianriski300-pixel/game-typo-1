@@ -1360,7 +1360,8 @@ document.getElementById("unlock-modal").addEventListener("click", event => {
         const spawnStartX = canvasW + 36;
         // Jarak antar stickman cukup lebar agar huruf terbaca jelas dan tidak berdempetan
         const spacing = canvasW < 520 ? 36 : 46;
-        const travelTime = 10.0; // Konsisten 10 detik di HP maupun PC
+        const isMobileScreen = canvasW < 640 || window.innerWidth < 640;
+        const travelTime = isMobileScreen ? Math.max(12.0, 14.0) : 10.0; // Minimal 7 detik di layar HP
         const distanceToPlayer = Math.max(120, spawnStartX - (playerX + 42));
         const speedPxPerSec = distanceToPlayer / travelTime;
 
@@ -1401,6 +1402,9 @@ document.getElementById("unlock-modal").addEventListener("click", event => {
     // SPAWN JEBAKAN MEDAN (1-3 DIGIT ANGKA)
     // ==========================================
     function spawnTerrainTrap() {
+        const isMobileScreen = g2Dom.canvas.width < 640 || window.innerWidth < 640;
+        if (isMobileScreen) return;
+
         const trapTypes = [
             { type: "pit", label: "LUBANG" },
             { type: "spikes", label: "DURI" },
