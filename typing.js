@@ -95,9 +95,9 @@ const UNLOCK_KEY = "typo_games_unlocked_v1";
 
 // Harga untuk membuka setiap game
 const GAME_UNLOCK_PRICES = {
-    2: 10,
-    3: 20,
-    4: 30
+    2: 2000,
+    3: 2500,
+    4: 3000
 };
 
 // Game 1 selalu terbuka.
